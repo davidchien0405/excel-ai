@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Excel × AI 職場指令生成器</title><style>:root{font-family:system-ui,'Microsoft JhengHei',sans-serif;color:#183047;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1160px;margin:auto;padding:25px 18px}header{background:linear-gradient(120deg,#103e37,#176d61);color:white;padding:32px 0}header h1{margin:0 0 9px;font-size:clamp(25px,4vw,38px)}header p{margin:0;opacity:.9;line-height:1.7}.badge{display:inline-block;background:#d8f4e8;color:#145744;border-radius:40px;padding:5px 12px;font-size:12px;font-weight:700;margin-bottom:12px}.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;margin-top:22px}.card{background:white;border:1px solid #e1e8ee;border-radius:17px;box-shadow:0 6px 20px #16394b0b;padding:20px}.card h2{font-size:19px;margin:0 0 15px}label{display:block;font-weight:700;font-size:14px;margin:13px 0 7px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd7e0;border-radius:9px;font:inherit;background:white;color:#1a3040}input:focus,select:focus,textarea:focus{outline:2px solid #82cbb4;border-color:#248b6d}.cats{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.chip{border:1px solid #d2e0e6;border-radius:30px;padding:7px 10px;background:white;cursor:pointer;font-size:12px}.chip.active{background:#146e59;color:white;border-color:#146e59}.cases{max-height:520px;overflow:auto;border-top:1px solid #edf1f5}.case{width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #eef1f4;padding:13px 8px;cursor:pointer;font-size:14px;color:#263f50}.case:hover,.case.active{background:#e8f6ef;color:#07583f}.case small{display:block;color:#718394;margin-top:4px}.hint{font-size:13px;color:#637788;line-height:1.7}.result-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.result-head h2{margin:0}.tag{background:#eaf5f1;color:#087257;padding:6px 10px;border-radius:30px;font-size:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.box{margin-top:18px;padding:17px;border:1px solid #e0e9ee;border-radius:12px;background:#fbfdff}.box h3{margin:0 0 10px;font-size:16px}.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#102a37;color:#d9fff0;border-radius:10px;padding:16px;line-height:1.7;font-family:Consolas,monospace;font-size:14px}.prompt{min-height:295px;line-height:1.65;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button.primary,button.secondary{border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700}.primary{background:#11775d;color:white}.secondary{background:#e6f0f4;color:#1d5164}.warning{background:#fff6e5;border-left:4px solid #dfa83d;padding:13px 15px;border-radius:7px;margin-top:15px;font-size:13px;line-height:1.8}.empty{padding:20px;color:#718394}.footer{font-size:12px;color:#718394;margin-top:20px;text-align:center}.count{font-size:12px;color:#617887;margin-bottom:8px}@media(max-width:800px){.layout{grid-template-columns:1fr}.cases{max-height:300px}.fields{grid-template-columns:1fr}.wrap{padding:16px 12px}header{padding:20px 0}}</style></head><body><header><div class="wrap"><div class="badge">免登入 · 免 API · 不需上傳檔案</div><h1>Excel × AI 職場指令生成器</h1><p>先選擇工作目的，再取得可調整的 Excel 公式與 ChatGPT／Gemini 提示詞。<br>適合已有 Excel 基礎、希望加速日常文書作業的上班族。</p></div></header><main class="wrap"><div class="layout"><section class="card"><h2>① 找到工作情境</h2><input id="search" placeholder="搜尋：比對名單、加總、日期、薪資…" aria-label="搜尋工作情境"><div class="cats" id="cats"></div><div class="count" id="count"></div><div class="cases" id="cases"></div></section><section class="card"><div class="result-head"><h2>② 設定並產生結果</h2><span class="tag" id="categoryTag">資料計算</span></div><label for="version">Excel 版本</label><select id="version"><option value="365">Microsoft 365／Excel 2024</option><option value="2021">Excel 2021</option><option value="2019">Excel 2019</option><option value="2016">Excel 2016</option></select><div class="fields"><div><label for="sheet">工作表名稱</label><input id="sheet" value="資料表"></div><div><label for="last">資料最後一列</label><input id="last" type="number" min="2" max="1048576" value="100"></div><div><label for="colA">主要欄位（例如 A）</label><input id="colA" value="A" maxlength="3"></div><div><label for="colB">條件／第二欄位（例如 B）</label><input id="colB" value="B" maxlength="3"></div><div><label for="colC">數值／第三欄位（例如 C）</label><input id="colC" value="C" maxlength="3"></div><div><label for="condition">查詢值／判斷條件</label><input id="condition" value="業務部"></div></div><div id="crossSettings" class="box" style="display:none;background:#f0f8ff;border:1px solid #bdd9ed"><h3>跨工作表比對設定</h3><p class="hint">在「來源工作表」的第 2 列輸入公式，再向下填滿。比對鍵請使用唯一識別碼（如員工編號）。</p><div class="fields"><div><label for="sheet2">對照工作表名稱</label><input id="sheet2" value="對照表"></div><div><label for="last2">對照表最後一列</label><input id="last2" type="number" min="2" max="1048576" value="100"></div><div><label for="key2">對照表比對鍵欄位</label><input id="key2" value="A" maxlength="3"></div><div><label for="value2">對照表回傳／比較欄位</label><input id="value2" value="B" maxlength="3"></div></div><p class="hint">來源表：主要欄位為比對鍵、第二欄位為比較值、第三欄位為數值。跨表公式會依兩張表各自的欄位設定產生。</p></div><div class="box"><h3 id="title">工作目的</h3><p class="hint" id="description"></p><h3>Excel 公式</h3><div class="code" id="formula"></div><p class="hint" id="formulaNote"></p><div class="row"><button class="primary" id="copyFormula">複製公式</button><button class="secondary" id="reset">恢復預設欄位</button></div></div><div class="box"><h3>③ AI 提示詞（可直接編輯）</h3><textarea class="prompt" id="prompt" aria-label="AI 提示詞"></textarea><div class="row"><button class="primary" id="copyPrompt">複製 AI 提示詞</button><button class="secondary" id="refresh">重新產生提示詞</button></div><p class="hint">複製後貼到 ChatGPT 或 Gemini；若需 AI 分析實際資料，請在 AI 對話中自行上傳 Excel。此網站不讀取、不儲存、不傳送 Excel 檔案。</p></div><div class="warning"><b>使用提醒：</b>公式以資料從第 2 列開始為前提；請確認欄位、資料型態、工作表名稱與 Excel 版本。AI 可能誤判欄位或產生錯誤結果，重要報表須抽樣核對。涉及個資、薪資及客戶資訊時，應遵守公司資料政策，必要時先去識別化。</div></section></div><div class="footer">本工具在瀏覽器本機執行；無外部函式庫、無 API 金鑰需求。部分公式使用逗號作為參數分隔符，若 Excel 地區設定不同，請依實際設定調整。</div></main><script>
+const scenarios=[
+['資料計算','數值加總','SUM','加總指定數值欄位','SUM({C}2:{C}{N})'],
+['資料計算','計算平均','AVERAGE','計算數值欄位的平均值','AVERAGE({C}2:{C}{N})'],
+['資料計算','最大值','MAX','找出欄位中的最大數值','MAX({C}2:{C}{N})'],
+['資料計算','最小值','MIN','找出欄位中的最小數值','MIN({C}2:{C}{N})'],
+['資料計算','數字筆數','COUNT','統計數字儲存格數量','COUNT({C}2:{C}{N})'],
+['資料計算','非空白筆數','COUNTA','統計非空白儲存格數量','COUNTA({A}2:{A}{N})'],
+['資料計算','計算百分比','IFERROR','計算單筆數值占總額的比例，結果儲存格請設百分比格式','IFERROR({C}2/SUM({C}$2:{C}${N}),0)'],
+['資料計算','四捨五入','ROUND','將數值四捨五入到小數點後兩位','ROUND({C}2,2)'],
+['資料計算','無條件進位','ROUNDUP','將數值無條件進位到整數','ROUNDUP({C}2,0)'],
+['資料計算','無條件捨去','ROUNDDOWN','將數值無條件捨去到整數','ROUNDDOWN({C}2,0)'],
+['資料計算','數值排名','RANK.EQ','依數值由大到小計算排名','RANK.EQ({C}2,{C}$2:{C}${N},0)'],
+['條件統計','單一條件計數','COUNTIF','統計主要欄位等於指定條件的筆數','COUNTIF({A}2:{A}{N},{Q})'],
+['條件統計','多條件計數','COUNTIFS','統計主要欄位符合指定條件，且第二欄非空白的筆數','COUNTIFS({A}2:{A}{N},{Q},{B}2:{B}{N},"<>")'],
+['條件統計','依條件加總','SUMIF','主要欄位符合條件時，加總第三欄數值','SUMIF({A}2:{A}{N},{Q},{C}2:{C}{N})'],
+['條件統計','多條件加總','SUMIFS','主要欄位符合條件且第二欄非空白時，加總第三欄','SUMIFS({C}2:{C}{N},{A}2:{A}{N},{Q},{B}2:{B}{N},"<>")'],
+['條件統計','依條件計算平均','AVERAGEIF','計算主要欄位符合條件時第三欄的平均值','AVERAGEIF({A}2:{A}{N},{Q},{C}2:{C}{N})'],
+['條件統計','多條件平均','AVERAGEIFS','主要欄位符合條件且第二欄非空白時，計算第三欄平均','AVERAGEIFS({C}2:{C}{N},{A}2:{A}{N},{Q},{B}2:{B}{N},"<>")'],
+['查詢比對','依代碼查詢資料','XLOOKUP','以主要欄位查詢代碼，回傳第二欄資料','XLOOKUP({Q},{A}2:{A}{N},{B}2:{B}{N},"查無資料")','INDEX({B}2:{B}{N},MATCH({Q},{A}2:{A}{N},0))'],
+['查詢比對','舊版垂直查詢','VLOOKUP','在主要欄至第三欄的範圍中查詢，回傳第三欄','IFERROR(VLOOKUP({Q},{A}2:{C}{N},3,FALSE),"查無資料")'],
+['查詢比對','查找位置','MATCH','找出指定值在主要欄範圍中的相對位置','IFERROR(MATCH({Q},{A}2:{A}{N},0),"查無資料")'],
+['查詢比對','檢查是否存在','COUNTIF','檢查指定值是否存在主要欄','IF(COUNTIF({A}2:{A}{N},{Q})>0,"存在","不存在")'],
+['查詢比對','比對兩欄是否相同','IF','比較同一列主要欄與第二欄的值','IF({A}2={B}2,"相同","不同")'],
+['查詢比對','找出重複資料','COUNTIF','標記主要欄中重複出現的值','IF({A}2="","",IF(COUNTIF({A}$2:{A}2,{A}2)>1,"重複","首次出現"))'],
+['查詢比對','取得不重複清單','UNIQUE','列出主要欄的唯一值（動態陣列）','UNIQUE({A}2:{A}{N})'],
+['查詢比對','篩選符合條件資料','FILTER','篩選主要欄符合條件的整列資料','FILTER({A}2:{C}{N},{A}2:{A}{N}={Q},"無符合資料")'],
+['查詢比對','依數值排序','SORT','將主要欄至第三欄資料依第三欄由大到小排序','SORT({A}2:{C}{N},3,-1)'],
+['條件判斷','達標判斷','IF','第三欄數值大於或等於門檻則顯示達標','IF({C}2>=100,"達標","未達標")'],
+['條件判斷','多級績效判斷','IFS','第三欄依分數區間判定績效等級','IFS({C}2>=90,"優",{C}2>=75,"良",TRUE,"待改善")','IF({C}2>=90,"優",IF({C}2>=75,"良","待改善"))'],
+['條件判斷','兩條件都成立','AND','主要欄符合條件且第三欄數值達 100 才通過','IF(AND({A}2={Q},{C}2>=100),"通過","不通過")'],
+['條件判斷','任一條件成立','OR','主要欄符合條件或第三欄達 100 即通過','IF(OR({A}2={Q},{C}2>=100),"通過","不通過")'],
+['條件判斷','處理公式錯誤','IFERROR','第三欄除以第二欄，錯誤時顯示 0','IFERROR({C}2/{B}2,0)'],
+['條件判斷','空白值提醒','IF','主要欄空白時顯示待補資料','IF({A}2="","待補資料","已填寫")'],
+['文字處理','取前幾個字','LEFT','擷取主要欄前 3 個字元','LEFT({A}2,3)'],
+['文字處理','取最後幾個字','RIGHT','擷取主要欄最後 4 個字元','RIGHT({A}2,4)'],
+['文字處理','擷取中間字元','MID','從主要欄第 3 個字元開始擷取 5 個字元','MID({A}2,3,5)'],
+['文字處理','計算文字長度','LEN','計算主要欄文字的字元數','LEN({A}2)'],
+['文字處理','移除多餘空白','TRIM','移除主要欄前後及連續的一般空白','TRIM({A}2)'],
+['文字處理','替換指定文字','SUBSTITUTE','將主要欄中的「舊」替換為「新」','SUBSTITUTE({A}2,"舊","新")'],
+['文字處理','合併多欄文字','TEXTJOIN','合併主要欄至第三欄，使用空格分隔','TEXTJOIN(" ",TRUE,{A}2:{C}2)'],
+['文字處理','合併姓名與部門','&','將主要欄與第二欄文字以「／」連接','{A}2&"／"&{B}2'],
+['文字處理','數字補零','TEXT','將主要欄數字顯示為六位數，不足補零','TEXT({A}2,"000000")'],
+['文字處理','尋找文字位置','SEARCH','尋找指定文字在主要欄中的位置（不分大小寫）','IFERROR(SEARCH({Q},{A}2),"未找到")'],
+['日期時間','取得今天日期','TODAY','顯示今天日期','TODAY()'],
+['日期時間','計算相差天數','減法','計算第二欄日期減去主要欄日期的天數','{B}2-{A}2'],
+['日期時間','計算工作天數','NETWORKDAYS','計算主要欄起日至第二欄迄日之間的工作天數（含起訖日，不含國定假日清單）','NETWORKDAYS({A}2,{B}2)'],
+['日期時間','加上指定工作天','WORKDAY','從主要欄日期起算 10 個工作天後的日期','WORKDAY({A}2,10)'],
+['日期時間','月底日期','EOMONTH','計算主要欄日期所在月份的最後一天','EOMONTH({A}2,0)'],
+['日期時間','提取年份','YEAR','從主要欄日期取得年份','YEAR({A}2)'],
+['日期時間','提取月份','MONTH','從主要欄日期取得月份','MONTH({A}2)'],
+['日期時間','到期提醒','IF','主要欄為到期日，判斷是否逾期或七日內到期','IF({A}2="","未填日期",IF({A}2<TODAY(),"已逾期",IF({A}2<=TODAY()+7,"即將到期","正常")))'],
+['報表整理','產生月份標籤','TEXT','將主要欄日期轉成 yyyy-mm 月份標籤','TEXT({A}2,"yyyy-mm")'],
+['報表整理','依部門與月份彙總','SUMIFS','主要欄為部門、第二欄為日期、第三欄為金額；統計指定部門的當月金額','SUMIFS({C}2:{C}{N},{A}2:{A}{N},{Q},{B}2:{B}{N},">="&EOMONTH(TODAY(),-1)+1,{B}2:{B}{N},"<"&EOMONTH(TODAY(),0)+1)'],
+['報表整理','計算累積金額','SUM','計算第三欄從第 2 列至當前列的累積金額','SUM({C}$2:{C}2)'],
+['報表整理','計算成長率','IFERROR','以第二欄為前期、第三欄為本期，計算成長率','IFERROR(({C}2-{B}2)/{B}2,0)'],
+['報表整理','統計唯一值數量','UNIQUE','計算主要欄不同項目的數量（不含空白）','IFERROR(ROWS(UNIQUE(FILTER({A}2:{A}{N},{A}2:{A}{N}<>""))),0)'],
+['報表整理','標記前十大','RANK.EQ','將第三欄排名前十的項目標記','IF(RANK.EQ({C}2,{C}$2:{C}${N},0)<=10,"前十名","")']
+];
+let selected=0,cat='全部';const $=id=>document.getElementById(id);const categories=['全部',...new Set(scenarios.map(x=>x[0]))];function renderCats(){$('cats').innerHTML=categories.map(c=>`<button class="chip ${cat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;renderCats();renderCases()})}function renderCases(){let q=$('search').value.trim().toLowerCase();let arr=scenarios.map((s,i)=>({s,i})).filter(({s})=>(cat==='全部'||s[0]===cat)&&s.join(' ').toLowerCase().includes(q));$('count').textContent=`找到 ${arr.length} 個工作情境（共 ${scenarios.length} 個）`;$('cases').innerHTML=arr.length?arr.map(({s,i})=>`<button class="case ${i===selected?'active':''}" data-i="${i}">${s[1]}<small>${s[2]} · ${s[0]}</small></button>`).join(''):'<div class="empty">沒有符合的情境，請換個關鍵字。</div>';document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=+b.dataset.i;renderCases();renderResult()})}function val(id){return $(id).value.trim()}function col(id){let x=val(id).toUpperCase();return /^[A-Z]{1,3}$/.test(x)?x:'A'}function quoteSheet(s){return "'"+(s||'資料表').replace(/'/g,"''")+"'!"}function formulaFor(s){let N=Math.max(2,Math.min(1048576,Number(val('last'))||100)),A=col('colA'),B=col('colB'),C=col('colC'),Q=val('condition');let q=/^-?\d+(\.\d+)?$/.test(Q)?Q:'"'+Q.replace(/"/g,'""')+'"';let old=['2016','2019'].includes(val('version'));let f=old&&s[5]?s[5]:s[4];let unsupported=old&&['UNIQUE','FILTER','SORT'].includes(s[2])||old&&s[1]==='統計唯一值數量';let vars={A,B,C,N,Q:q};f=f.replace(/\{([ABCNQ])\}/g,(_,k)=>vars[k]);let sheet=quoteSheet(val('sheet'));f=f.replace(/\b([A-Z]{1,3})(\$?\d+)(?::([A-Z]{1,3})(\$?\d+))?/g,(m,a,r,b,r2)=>sheet+a+r+(b?':'+sheet+b+r2:''));return {formula:'='+f,unsupported,old};}function makePrompt(s,f){let N=Math.max(2,Number(val('last'))||100);return `你是一位熟悉 Microsoft Excel 的職場資料處理助理。\n\n【工作目的】\n${s[1]}：${s[3]}。\n\n【我的資料結構】\nExcel 版本：${$('version').selectedOptions[0].text}\n工作表：${val('sheet')||'資料表'}\n資料從第 2 列到第 ${N} 列，第 1 列是欄位標題。\n主要欄位：${col('colA')} 欄\n第二欄位：${col('colB')} 欄\n第三欄位：${col('colC')} 欄\n指定查詢值／條件：${val('condition')||'（尚未指定）'}\n\n【參考 Excel 公式】\n${f.formula}\n\n【請執行】\n1. 等我在 AI 對話中上傳 Excel 檔案後，先檢查工作表名稱、標題列、資料型態及欄位對應。\n2. 根據實際欄位與上述目的，確認公式是否正確，必要時提供相容於指定 Excel 版本的替代公式。\n3. 以清楚步驟說明公式應貼在哪個儲存格、是否需要向下填滿，以及預期輸出。\n4. 如我要求直接處理檔案，請保留原始資料，另建結果工作表，並提供可下載的 Excel 檔案（若目前 AI 工具支援）。\n5. 檢查空白值、重複資料、文字型數字、日期格式及錯誤值，說明可能影響結果的問題。\n6. 提供至少一個可供人工核對的驗證方法，不得捏造未讀取的資料或結果。\n7. 如資料欄位或判斷規則不明確，請先提問，不要自行猜測。\n\n請以繁體中文回答。`;}function renderResult(){let s=scenarios[selected],f=formulaFor(s);$('title').textContent=s[1];$('categoryTag').textContent=s[0]+' · '+s[2];$('description').textContent=s[3];$('formula').textContent=f.unsupported?'⚠ 此功能在所選 Excel 版本中可能不支援。請改選 Microsoft 365／Excel 2024，或請 AI 提供舊版替代操作。\n\n'+f.formula:f.formula;$('formulaNote').textContent=f.unsupported?'舊版 Excel 不支援此動態陣列公式；勿直接套用。':'欄位可自行修改；公式以第 2 列開始，並以目前選取工作表的欄位設定產生。請確認資料範圍與公式用途。';$('prompt').value=makePrompt(s,f)}async function copy(text,button){try{await navigator.clipboard.writeText(text)}catch(e){let ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}let old=button.textContent;button.textContent='✓ 已複製';setTimeout(()=>button.textContent=old,1500)}// 跨工作表情境：來源表與對照表可使用不同欄位
+const crossCases=[
+['跨表比對','檢查來源名單是否存在對照表','COUNTIF','依來源表識別碼，確認是否存在對照表'],
+['跨表比對','找出來源表新增名單','COUNTIF','來源表有、對照表沒有的資料'],
+['跨表比對','找出對照表已刪除名單','COUNTIF','對照表有、來源表沒有的資料；公式需貼在對照表'],
+['跨表比對','跨工作表查詢欄位','XLOOKUP','依識別碼從對照表帶回指定欄位'],
+['跨表比對','跨工作表比對欄位異動','XLOOKUP','以識別碼對應兩表，判斷欄位內容是否異動'],
+['跨表比對','跨工作表比較金額差額','SUMIF','以識別碼對應兩表，計算來源金額減去對照金額（相同識別碼合併加總）'],
+['跨表比對','跨工作表檢查重複鍵','COUNTIF','檢查對照表中同一識別碼是否重複'],
+['跨表比對','跨工作表合計符合條件金額','SUMIF','以來源表目前列的識別碼，加總對照表對應金額'],
+['跨表比對','跨工作表比對兩表筆數','COUNTA','計算兩張工作表識別碼非空白筆數之差']
+];
+scenarios.push(...crossCases);
+const originalFormulaFor=formulaFor,originalMakePrompt=makePrompt,originalRenderResult=renderResult;
+function crossFormula(s){
+const a=col('colA'),b=col('colB'),c=col('colC'),k=col('key2'),v=col('value2');
+const n=Math.max(2,Math.min(1048576,Number(val('last'))||100)),m=Math.max(2,Math.min(1048576,Number(val('last2'))||100));
+const x=quoteSheet(val('sheet')),y=quoteSheet(val('sheet2'));
+const src=x+a+'2',other=y+k+'2',keyRange=y+'$'+k+'$2:$'+k+'$'+m,valueRange=y+'$'+v+'$2:$'+v+'$'+m,sourceRange=x+'$'+a+'$2:$'+a+'$'+n;
+const old=['2016','2019'].includes(val('version'));
+let f='',note='';
+switch(crossCases.indexOf(s)){
+case 0:f=`IF(${src}="","",IF(COUNTIF(${keyRange},${src})>0,"存在","不存在"))`;break;
+case 1:f=`IF(${src}="","",IF(COUNTIF(${keyRange},${src})=0,"新增","已存在"))`;break;
+case 2:f=`IF(${other}="","",IF(COUNTIF(${sourceRange},${other})=0,"已刪除","仍存在"))`;note='此情境的公式請貼在「對照工作表」第 2 列，再向下填滿。';break;
+case 3:f=old?`IF(${src}="","",IFERROR(INDEX(${valueRange},MATCH(${src},${keyRange},0)),"查無資料"))`:`IF(${src}="","",XLOOKUP(${src},${keyRange},${valueRange},"查無資料"))`;break;
+case 4:{let lookup=old?`IFERROR(INDEX(${valueRange},MATCH(${src},${keyRange},0)),"查無資料")`:`XLOOKUP(${src},${keyRange},${valueRange},"查無資料")`;f=`IF(${src}="","",IF(COUNTIF(${keyRange},${src})=0,"對照表無此筆",IF(${x+b+'2'}=${lookup},"相同","已異動")))`;break;}
+case 5:f=`IF(${src}="","",${x+c+'2'}-SUMIF(${keyRange},${src},${valueRange}))`;note='若來源表同一識別碼有多列，此公式逐列比較來源金額與對照表彙總金額；如需兩表皆按鍵彙總，請改用 SUMIF 彙總來源表。';break;
+case 6:f=`IF(${src}="","",IF(COUNTIF(${keyRange},${src})>1,"對照表重複鍵","未重複"))`;break;
+case 7:f=`IF(${src}="","",SUMIF(${keyRange},${src},${valueRange}))`;break;
+case 8:f=`COUNTA(${x+a+'2:'+x+a+n})-COUNTA(${y+k+'2:'+y+k+m})`;note='只比較非空白筆數，不能據此判斷兩表資料完全相同。';break;
+}
+return {formula:'='+f,unsupported:false,old,note};
+}
+formulaFor=function(s){return s[0]==='跨表比對'?crossFormula(s):originalFormulaFor(s)};
+makePrompt=function(s,f){if(s[0]!=='跨表比對')return originalMakePrompt(s,f);
+const extra=crossCases.indexOf(s)===2?'請特別注意：公式應放在對照工作表第 2 列，並向下填滿。':'';
+return `你是一位熟悉 Microsoft Excel 的職場資料比對助理。\n\n【工作目的】\n${s[1]}：${s[3]}。\n\n【檔案與工作表設定】\nExcel 版本：${$('version').selectedOptions[0].text}\n來源工作表：${val('sheet')||'資料表'}，資料第 2 列至第 ${val('last')} 列，識別碼欄：${col('colA')}，比較值欄：${col('colB')}，金額欄：${col('colC')}。\n對照工作表：${val('sheet2')||'對照表'}，資料第 2 列至第 ${val('last2')} 列，識別碼欄：${col('key2')}，回傳／比較欄：${col('value2')}。\n兩張工作表可能在同一 Excel 檔案中，也可能在不同檔案中；請先核實位置，不要假定兩者必然在同一檔案。\n\n【參考公式（假設兩表在同一活頁簿）】\n${f.formula}\n${extra}\n\n【處理要求】\n1. 請等我自行上傳 Excel 檔案後，確認兩張工作表、標題列、實際欄位及比對鍵。\n2. 先檢查識別碼是否唯一，是否有空白、重複、前後空格、數字與文字格式差異；若不唯一，請詢問如何處理，避免錯配。\n3. 按工作目的進行精確比對，區分新增、刪除、異動、相同及無法匹配的資料；勿把缺值直接判定為刪除。\n4. 依指定 Excel 版本提供相容公式，說明貼上位置、向下填滿方式；若兩表在不同活頁簿，改用正確的外部活頁簿參照。\n5. 若我要求直接處理檔案，請保留原始工作表，另建比對結果表並提供下載（若 AI 工具支援）。\n6. 提供比對筆數、未匹配筆數、重複鍵筆數與人工抽查方式；不要虛構資料。\n7. 遇到規則不清楚先詢問。請使用繁體中文回答。`;};
+renderResult=function(){const s=scenarios[selected];$('crossSettings').style.display=s[0]==='跨表比對'?'block':'none';originalRenderResult();if(s[0]==='跨表比對'){$('formulaNote').textContent=formulaFor(s).note||'公式依兩張工作表各自的欄位設定產生；請先確認識別碼唯一且格式一致。';}};
+['sheet2','last2','key2','value2'].forEach(id=>$(id).addEventListener('input',renderResult));
+const oldReset=$('reset').onclick;
+$('reset').onclick=()=>{oldReset();$('sheet2').value='對照表';$('last2').value='100';$('key2').value='A';$('value2').value='B';renderResult()};
+$('copyFormula').onclick=e=>copy($('formula').textContent,e.currentTarget);$('copyPrompt').onclick=e=>copy(val('prompt'),e.currentTarget);$('refresh').onclick=renderResult;$('reset').onclick=()=>{$('sheet').value='資料表';$('last').value='100';$('colA').value='A';$('colB').value='B';$('colC').value='C';$('condition').value='業務部';renderResult()};$('search').oninput=renderCases;['version','sheet','last','colA','colB','colC','condition'].forEach(id=>$(id).addEventListener('input',renderResult));renderCats();renderCases();renderResult();
+</script></body></html>
